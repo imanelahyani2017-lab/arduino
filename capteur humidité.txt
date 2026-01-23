@@ -1,0 +1,47 @@
+﻿#include "DHT.h"
+
+// Définition du type de capteur
+#define DHTTYPE DHT11
+
+// Broche où est connecté le capteur (D2)
+#define DHTPIN 2
+
+// Création de l’objet DHT
+DHT dht(DHTPIN, DHTTYPE);
+
+void setup() {
+// Démarrage du moniteur série
+Serial.begin(9600);
+Serial.println("Lecture du capteur DHT11...");
+
+// Initialisation du capteur
+dht.begin();
+}
+
+void loop() {
+// Attente de 2 secondes entre chaque mesure
+delay(2000);
+
+// Lecture de l'humidité
+float humidite = dht.readHumidity();
+
+// Lecture de la température (en °C)
+float temperature = dht.readTemperature();
+
+// Vérification si la lecture a échoué
+if (isnan(humidite) || isnan(temperature)) {
+Serial.println("Erreur de lecture du capteur DHT11 !");
+return;
+}
+
+// Affichage des résultats
+Serial.print("Humidite : ");
+Serial.print(humidite);
+Serial.println(" %");
+
+Serial.print("Temperature : ");
+Serial.print(temperature);
+Serial.println(" °C");
+
+Serial.println("----------------------");
+}
