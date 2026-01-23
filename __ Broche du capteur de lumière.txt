@@ -1,0 +1,20 @@
+﻿// Broche du capteur de lumière
+int capteurLumiere = A0;
+
+void setup() {
+// Démarrage du moniteur série
+Serial.begin(9600);
+Serial.println("Lecture du capteur de lumiere...");
+}
+
+void loop() {
+// Lecture de la valeur analogique
+int valeurLumiere = analogRead(capteurLumiere);
+
+// Affichage de la valeur
+Serial.print("Valeur de la lumiere : ");
+Serial.println(valeurLumiere);
+
+// Attente de 1 seconde
+delay(1000);
+}
